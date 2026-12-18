@@ -28,9 +28,9 @@
  },
  "base_revision": "7141f50",
  "manual": "README.md",
- "manual_sha256": "eb82167cb3247142f26cdb9a94ccf801e7c13823a5fe7accfb2528cd04721d39",
+ "manual_sha256": "517e171fe1b90fe44d4280bf5782ac6881a505d00f003c8ecc96b1a726fcbcf8",
  "inventory": "tests/behaviour/manual-inventory.json",
- "inventory_sha256": "45f4fbed186ad04a83be19b6a1f02b8b040799de8da7e1f4cf5586058d662165",
+ "inventory_sha256": "b3d619c8601c8dda39c4669484bc2ba1bebe24557dca03847e38a267cf7e33dc",
  "counts": {
   "requirements": 140,
   "production_lua_modules": 100,

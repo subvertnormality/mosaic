@@ -1,7 +1,7 @@
 {
  "schema_version": 1,
  "manual": "README.md",
- "manual_sha256": "eb82167cb3247142f26cdb9a94ccf801e7c13823a5fe7accfb2528cd04721d39",
+ "manual_sha256": "517e171fe1b90fe44d4280bf5782ac6881a505d00f003c8ecc96b1a726fcbcf8",
  "base_revision": "160d1ea7506773e65f298094e11d005dcb568dff",
  "status": "incomplete",
  "sections": [
@@ -1522,11 +1522,11 @@
  "manual_sources": [
   {
    "path": "README.md",
-   "sha256": "eb82167cb3247142f26cdb9a94ccf801e7c13823a5fe7accfb2528cd04721d39"
+   "sha256": "517e171fe1b90fe44d4280bf5782ac6881a505d00f003c8ecc96b1a726fcbcf8"
   },
   {
    "path": "cheat_sheet.html",
-   "sha256": "b1ab4869c60c9a498851e467de2d663063ed6319e43c9878904e1ee2b7880322"
+   "sha256": "28b1faab3f8178be9732b81eaf4766d12a27cb1ddf1102bc891f2bb9f29ad612"
   },
   {
    "url": "https://t.ly/h-Wsw",

@@ -1,3 +1,7 @@
+## 1.3.2
+
+- Reconcile the behaviour-test inventory with the updated n.b. documentation.
+
 ## 1.3.1
 
 - Keep Lua test files out of the norns SELECT menu.
