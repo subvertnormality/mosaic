@@ -93,7 +93,9 @@ python3 tests/behaviour/suite.py run --output ../mosaic-behaviour-runs/suite-<na
 python3 tests/behaviour/suite.py compare BASELINE/suite.json CANDIDATE/suite.json
 ```
 
-Layers: all `tests/behaviour/*.lua` contracts (each with its declared argument),
+Lua contracts live in a `test` directory to keep them out of the norns SELECT menu.
+
+Layers: all `tests/behaviour/test/*.lua` contracts (each with its declared argument),
 every `test_*.py` oracle module (unittest or declared script), the unchanged Lua
 units in an isolated copy seeded with the emulator's pinned norns Lua tree (a
 network fetch fails the layer), and each case in the real-time and controlled

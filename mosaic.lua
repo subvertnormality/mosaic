@@ -1,4 +1,4 @@
--- mosaic v1.3.0
+-- mosaic v1.3.1
 -- grid-first rhythm and 
 -- harmony sequencer.
 --

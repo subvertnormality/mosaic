@@ -27,14 +27,14 @@ from pathlib import Path
 
 REPO=Path(__file__).resolve().parents[2]
 BEHAVIOUR=REPO/'tests/behaviour'
-# Declared invocation for every Lua file in tests/behaviour; an unlisted file fails collection.
+# Declared arguments for Lua contracts in tests/behaviour/test.
 LUA_ARGUMENT={'panic_live_note_contract.lua':'mosaic-root','test_native_control_endpoint.lua':'norns-root',
               'test_patch_param_domain.lua':'norns-root'}
 # Python test modules run under unittest, each with the environment it needs.
 PYTHON_UNITTEST={'test_acquisition_oracle','test_collection','test_duration_routes','test_external_clock_fault_oracle',
     'test_forwarded_clock_oracle','test_fractional_stop_boundary','test_jf_oracle','test_master_clock_oracle',
     'test_midi_window','test_note_accounting','test_note_schedule','test_output_profiles','test_panic_hotplug_trace',
-    'test_inventory','test_hardening_matrix','test_real_norns','test_hardware_performance','test_lua_test_names','test_lua_syntax','test_perf_input','test_perf_overload','test_panic_repeat_trace','test_panic_trace','test_panic_transport','test_pcm_oracle','test_suite',
+    'test_inventory','test_hardening_matrix','test_real_norns','test_hardware_performance','test_lua_test_names','test_lua_syntax','test_norns_select_layout','test_perf_input','test_perf_overload','test_panic_repeat_trace','test_panic_trace','test_panic_transport','test_pcm_oracle','test_suite',
     'test_heldout_workloads','test_perf_campaign','test_lead_timing_oracle','test_pulse_probe','test_fixture_migration','test_hardware_run_options','test_probe_overhead'}
 PYTHON_NEEDS_OUTPUT_MODS={'test_output_profiles'}
 PYTHON_SCRIPT={'test_nrpn_legacy_serializer':'norns-source-and-artifact-directory'}
@@ -80,7 +80,7 @@ def same_tested_tree(recorded):
 
 def collect(case_ids):
     """Classify every test file; unclassified or stale declarations fail closed."""
-    lua=sorted(p.name for p in BEHAVIOUR.glob('*.lua'))
+    lua=sorted(p.name for p in (BEHAVIOUR/'test').glob('*.lua'))
     python=sorted(p.stem for p in BEHAVIOUR.glob('test_*.py'))
     unknown=sorted(set(python)-PYTHON_UNITTEST-set(PYTHON_SCRIPT))
     stale=sorted((PYTHON_UNITTEST|set(PYTHON_SCRIPT))-set(python))+sorted(set(LUA_ARGUMENT)-set(lua))
@@ -106,7 +106,7 @@ def lua_layer(files,norns,out):
     for name in files:
         kind=LUA_ARGUMENT.get(name)
         args=[] if kind is None else [str(REPO) if kind=='mosaic-root' else str(norns)]
-        rows.append(run_command(name,['lua5.3','tests/behaviour/'+name,*args],REPO,log=logs/(name+'.log')))
+        rows.append(run_command(name,['lua5.3','tests/behaviour/test/'+name,*args],REPO,log=logs/(name+'.log')))
     return rows
 
 def python_layer(modules,env,norns,out):

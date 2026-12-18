@@ -1,3 +1,8 @@
+## 1.3.1
+
+- Keep Lua test files out of the norns SELECT menu.
+- Document the n.b. voices listed in the Channel Editor and how to try other voices locally.
+
 ## 1.3.0
 
 ### Timing, transport and recording

@@ -1,5 +1,5 @@
 -- Supplementary pulse-level regression; native MIDI behaviour tests remain required.
--- Run from the repository root: lua tests/behaviour/lattice_duration_contract.lua
+-- Run from the repository root: lua tests/behaviour/test/lattice_duration_contract.lua
 util = {clamp=function(x, lo, hi) return math.max(lo, math.min(hi, x)) end}
 local serial = 0
 fn = {generate_id=function() serial=serial+1; return "action-"..serial end}

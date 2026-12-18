@@ -74,7 +74,7 @@ class CollectionTests(unittest.TestCase):
         lua,python=suite.collect(set(suite.case_registry()))
         self.assertIn('pentatonic_options',{Path(p).stem for p in suite.BEHAVIOUR.glob('*.py')})
         self.assertEqual(set(python),{p.stem for p in suite.BEHAVIOUR.glob('test_*.py')})
-        self.assertEqual(set(lua),{p.name for p in suite.BEHAVIOUR.glob('*.lua')})
+        self.assertEqual(set(lua),{p.name for p in (suite.BEHAVIOUR/'test').glob('*.lua')})
 
     def test_unclassified_or_stale_declarations_fail(self):
         cases=set(suite.case_registry())

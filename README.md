@@ -242,7 +242,7 @@ cleanup; stop and panic release held voices without leaving queued output behind
 
 ##### Mods and Software Devices
 
-Mosaic can also use internal Norns sound sources and manage devices like Crow, Just Friends, and Ansible via i2c by installing [n.b.](https://github.com/sixolet/nb/) mods. These mods will appear in Mosaic's device list once installed and activated in the Norns settings menu. Ensure the n.b. mod is on the allow list to use with Mosaic. See [Norns sound sources with n.b.](#norns-sound-sources-with-nb) for more information.
+Mosaic can also use internal norns sound sources and devices like Crow, Just Friends, and Ansible. See [Norns sound sources with n.b.](#norns-sound-sources-with-nb) for the supported voices and setup steps.
 
 ##### MIDI Keyboard Input
 
@@ -583,19 +583,35 @@ If your device has an associated configuration file, such as those available for
 
 ##### Norns Sound Sources with n.b.
 
-[n.b.](https://github.com/sixolet/nb/tree/main) mods give _Mosaic_ the ability to sequence internal sound sources and device connected via Crow. Supported mods include:
+Mosaic includes the [n.b. library](https://github.com/sixolet/nb). Install a voice mod, enable it under **SYSTEM > MODS**, and use **SYSTEM > RESTART**. Then open Mosaic and choose the voice in the Channel Editor's device picker. MIDI device JSON files are only needed for named MIDI device configurations.
 
-* [nb_ansible](https://github.com/sixolet/nb_ansible) for Ansible voices.
-* [emplaitress](https://github.com/sixolet/emplaitress/) offers four MI Plaits voices in parallel. Emplatress's params can be locked in _Mosaic_. Note: emplaitress is sensitive to quick firing notes. Be careful when using arpeggios, chords, and small clock divisions.
-* [nb_jf](https://github.com/sixolet/nb_jf) accesses multiple voice modes from Just Friends, including individual mono voice (with slew), polysynth, kit, and unison modes.
-* [nb_crow](https://github.com/sixolet/nb_crow) for Crow v/8 and envelope functions.
-* [nb_drum_crow](https://github.com/entzmingerc/nb_drumcrow) turns a monome crow into a synthesizer.
-* [nb_polyperc](https://github.com/dstroud/nb_polyperc) poly perc. Poly perc's params can be locked in _Mosaic_.
-* [nb_rudiments](https://github.com/entzmingerc/nb_rudiments) percussion synth.
-* [nb_doubledecker](https://github.com/sixolet/doubledecker) 2-layer synth. Doubledecker's params can be locked in _Mosaic_.
-* [nb_oilcan](https://github.com/zjb-s/oilcan) percussion sync. Oilcan's params can be locked in _Mosaic_.
+Mosaic 1.3 lists the registered player names below when the corresponding mod is loaded. The picker formats their capitalization for display.
 
-n.b. devices are picked up automatically. Simply install the desired mod, and pick from the device picker menu. Be careful not to overwhelm your norns by adding too many internal sound engines to channels.
+| Voice mod | Player names in Mosaic's allowlist |
+| --- | --- |
+| [Ansible](https://github.com/sixolet/nb_ansible) | `ansible 1` through `ansible 4` |
+| [Emplaitress](https://github.com/sixolet/emplaitress/) | `emplait 1` through `emplait 4` |
+| [Just Friends](https://github.com/sixolet/nb_jf) | `jf n 1` through `jf n 6`, `jf kit`, `jf poly`, `jf unison`, `jf mpe` |
+| [Crow](https://github.com/sixolet/nb_crow) | `crow 1/2`, `crow 3/4`, `crow para` |
+| [Drumcrow](https://github.com/entzmingerc/nb_drumcrow) | `drumcrow 1` through `drumcrow 4` |
+| [PolyPerc](https://github.com/dstroud/nb_polyperc) | `polyperc 1` |
+| [Rudiments](https://github.com/entzmingerc/nb_rudiments) | `rudiments 1` through `rudiments 4` |
+| [Doubledecker](https://github.com/sixolet/doubledecker) | `doubledecker` |
+| [Oilcan](https://github.com/zjb-s/oilcan) | `Oilcan 1` through `Oilcan 4` |
+
+##### Trying a voice outside the allowlist
+
+1. Install and enable the voice mod, restart norns, then load Mosaic.
+2. In Maiden's **matron** tab, run this command to see the exact registered names. If the voice is absent here, check **SYSTEM > MODS** and the startup messages in Maiden.
+
+   ```lua
+   for name in pairs(note_players or {}) do print(name) end
+   ```
+
+3. In Maiden's file browser, open `code/mosaic/lib/devices/device_descriptors.lua`. Find the `tested_note_players` list. Add the exact name as a quoted, comma-separated entry before the closing brace. For example, the player IDs for nb_mxsamples and nb_tonic are `"mxsamples"` and `"tonic"`.
+4. Save the file and reload Mosaic. Try the player from the Channel Editor's device picker. Keep a copy of the edit, since Maiden updates may overwrite local changes.
+
+A locally added voice is experimental. Playback and which parameters can be locked depend on the player. If it causes trouble, remove its entry, save, and reload Mosaic.
 
 #### Device Parameters
 
